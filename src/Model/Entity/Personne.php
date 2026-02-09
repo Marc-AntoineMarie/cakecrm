@@ -12,7 +12,9 @@ use Cake\ORM\Entity;
  * @property string|null $nom
  * @property string|null $prenom
  * @property string|null $biographie
- * @property \Cake\I18n\Date|null $date_de_naissance
+ * @property \Cake\I18n\Date|null $birth_date
+ * @property \Cake\I18n\DateTime|null $created_at
+ * @property \Cake\I18n\DateTime|null $updated_at
  */
 class Personne extends Entity
 {
@@ -29,6 +31,8 @@ class Personne extends Entity
         'nom' => true,
         'prenom' => true,
         'biographie' => true,
-        'date_de_naissance' => true,
+        'birth_date' => true,
+        'created_at' => true,
+        'updated_at' => true,
     ];
 }
