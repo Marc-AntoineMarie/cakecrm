@@ -18,6 +18,7 @@
                 <legend><?= __('Add Personne') ?></legend>
                 <?php
                     echo $this->Form->create($personne);
+                    echo $this->Form->control('nom');
                     echo $this->Form->control('prenom');
                     echo $this->Form->control('biographie');
                     echo $this->Form->control('date_de_naissance');
@@ -25,8 +26,6 @@
                     echo $this->Form->end();
                 ?>
             </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
         </div>
     </div>
 </div>
