@@ -1,20 +1,19 @@
 <?php
 /**
  * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\Personne> $personne
+ * @var iterable<\App\Model\Entity\Person> $people
  */
 ?>
-<div class="personne index content">
-    <?= $this->Html->link(__('New Personne'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Personne') ?></h3>
+<div class="people index content">
+    <?= $this->Html->link(__('New Person'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <h3><?= __('People') ?></h3>
     <div class="table-responsive">
         <table>
             <thead>
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('nom') ?></th>
-                    <th><?= $this->Paginator->sort('prenom') ?></th>
-                    <th><?= $this->Paginator->sort('biographie') ?></th>
+                    <th><?= $this->Paginator->sort('last_name') ?></th>
+                    <th><?= $this->Paginator->sort('first_name') ?></th>
                     <th><?= $this->Paginator->sort('birth_date') ?></th>
                     <th><?= $this->Paginator->sort('created_at') ?></th>
                     <th><?= $this->Paginator->sort('updated_at') ?></th>
@@ -22,24 +21,23 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($personne as $personne): ?>
+                <?php foreach ($people as $person): ?>
                 <tr>
-                    <td><?= $this->Number->format($personne->id) ?></td>
-                    <td><?= h($personne->nom) ?></td>
-                    <td><?= h($personne->prenom) ?></td>
-                    <td><?= h($personne->biographie) ?></td>
-                    <td><?= h($personne->birth_date) ?></td>
-                    <td><?= h($personne->created_at) ?></td>
-                    <td><?= h($personne->updated_at) ?></td>
+                    <td><?= $this->Number->format($person->id) ?></td>
+                    <td><?= h($person->last_name) ?></td>
+                    <td><?= h($person->first_name) ?></td>
+                    <td><?= h($person->birth_date) ?></td>
+                    <td><?= h($person->created_at) ?></td>
+                    <td><?= h($person->updated_at) ?></td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $personne->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $personne->id]) ?>
+                        <?= $this->Html->link(__('View'), ['action' => 'view', $person->id]) ?>
+                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $person->id]) ?>
                         <?= $this->Form->postLink(
                             __('Delete'),
-                            ['action' => 'delete', $personne->id],
+                            ['action' => 'delete', $person->id],
                             [
                                 'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $personne->id),
+                                'confirm' => __('Are you sure you want to delete # {0}?', $person->id),
                             ]
                         ) ?>
                     </td>
